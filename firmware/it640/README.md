@@ -1,8 +1,10 @@
-# XPPen Deco 640 (IT640) on a Teensy 4.1
+# XPPen 6 inch PenTablet (28BD:0914) on a Teensy 4.1
 
-Reads the pen through the Teensy's USB host port and shows it in the browser. Not yet tried with a real tablet.
+Reads the pen through the Teensy's USB host port, draws with it on the e-paper and shows it in the browser.
 
-## Wiring
+Area 160 x 100 mm in 0.005 mm steps (32000 x 20000), pressure 0..8191, about 200 packets per second, no tilt.
+
+## Wiring the tablet
 Solder 5 pins to the USB host pads of the Teensy 4.1 and add a USB host cable (USB-A socket).
 
 | Teensy pad | usual wire color |
@@ -14,7 +16,25 @@ Solder 5 pins to the USB host pads of the Teensy 4.1 and add a USB host cable (U
 | GND | black or shield |
 
 Check the colors with a multimeter: swapped 5V and GND can destroy the tablet.
-Plug the tablet in with its own USB-C to USB-A cable, and the Teensy into the PC with its Micro USB port.
+Plug the tablet in with its own USB cable, and the Teensy into the PC with its Micro USB port.
+
+## Wiring the e-paper
+GDEH0576T81 (5.76", 920 x 680) on a DESPI-C02 with its RESE switch at 2.2. It lies centered on the tablet, rotated by 180 degrees.
+
+| DESPI-C02 | 3.3V | GND | SDI | SCK | CS | D/C | RES | BUSY |
+|---|---|---|---|---|---|---|---|---|
+| Teensy | 3.3V | GND | 26 | 27 | 7 | 8 | 9 | 10 |
+
+This is SPI1, which also takes pin 1: leave it open. The `emr_driver` v3 board has other pins on its display header.
+`pio run -d firmware/epaper_test -t upload` loads a test picture that checks this wiring.
+
+## Drawing
+The tip draws, the lower pen button clears. When the pen has been away for 2 seconds the display flashes once, which makes the
+lines fully black and removes shadows. The drawing is lost when the Teensy loses power.
+
+Lines grow every 77 ms: each new pixel darkens over 8 short refreshes ("pulses"). **This waveform is experimental and not from
+the manufacturer; it could leave permanent marks on the panel.** To use the panel's own refresh instead (a step every 0.4 s),
+set `EPD_PULSES` to false in `epaper.h`. The settings are explained there; `pulse_lut.h` names the source and its license.
 
 ## Run (from the project folder)
     pio run -d firmware/it640 -t upload          # load the firmware
@@ -30,7 +50,7 @@ Close other serial monitors first; only one program can use the port.
 | Teensy | a USB cable that carries data; press the button on the Teensy |
 | USB device on the Teensy | wiring: 5V, GND, D+ and D- |
 | Device does not finish connecting | swap D+ and D-; then load the debug build (below) and save the log |
-| Not an IT640 | the shown USB ID differs from 28BD:2904, so it is another model or version |
+| Not a 28BD:0914 | the shown USB ID differs, so it is another model or version |
 | Standard pen mode only | "Restart pen mode"; pen data still works, but save a log with raw data on |
 
 Debug build, prints every step of the USB library:

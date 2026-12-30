@@ -1,10 +1,11 @@
-/* XPPen Deco 640 (IT640) tablet on the USB host port of a Teensy 4.1. Needs Teensyduino 1.62 or newer.
+/* XPPen 6 inch PenTablet (28BD:0914) on the USB host port of a Teensy 4.1. Needs Teensyduino 1.62 or newer.
 
-   Wiring: USB host cable on the 5 host pins of the Teensy, tablet plugged into it with its own USB-C to USB-A cable.
+   Wiring: USB host cable on the 5 host pins of the Teensy, tablet plugged into it with its own USB cable.
+   The pen draws on the e-paper, see epaper.h for its wiring and the pen buttons.
    See README.md. Use viewer/server.py to look at the pen, or any serial monitor.
 
    OUTPUT, one line each
-     P,us,x,y,pressure,tiltX,tiltY,bits   pen position; x,y in 0.005 mm, pressure 0..16383,
+     P,us,x,y,pressure,tiltX,tiltY,bits   pen position; x,y in 0.005 mm, pressure 0..8191,
                                           bits: 1 tip, 2 button 1, 4 button 2, 8 eraser
      O,us                                 pen left
      K,us,mask                            buttons on the tablet
@@ -16,8 +17,9 @@
 */
 #include <USBHost_t36.h>
 #include "it640_decode.h"
+#include "epaper.h"
 
-const uint16_t VID = 0x28BD, PID = 0x2904;
+const uint16_t VID = 0x28BD, PID = 0x0914;
 const uint32_t USAGE_FULL = 0xFF0A0001;       // interface 2: full pen mode, silent until started
 const uint32_t USAGE_STD = 0x000D0002;        // interface 1: standard pen, used before the start command
 
@@ -63,8 +65,8 @@ class FullPen : public USBHIDInput {
 public:
   FullPen(USBHost &) { USBHIDParser::driver_ready_for_hid_collection(this); }
   volatile uint32_t since = 0;                // millis when found
-  bool start(bool viaControl) {               // "02 B0 04" padded to the 20 bytes the tablet declares
-    static uint8_t cmd[20] = {0x02, 0xB0, 0x04};
+  bool start(bool viaControl) {               // "02 B0 04" padded to the 14 bytes the tablet declares
+    static uint8_t cmd[14] = {0x02, 0xB0, 0x04};
     USBHIDParser *p = parser;
     if (!p) return false;
     if (viaControl || !p->outSize()) return p->sendControlPacket(0x21, 9, 0x0202, p->interfaceNumber(), sizeof(cmd), cmd);
@@ -81,7 +83,9 @@ protected:
   bool hid_process_in_data(const Transfer_t *t) override {
     pushRaw(2, t);
     PenEvent e;
-    if (it640Decode((const uint8_t *)t->buffer, t->length, e)) { e.us = micros(); nFull++; events.push(e); }
+    if (padDecode((const uint8_t *)t->buffer, t->length, e)) {
+      if (e.kind != PEN_NONE) { e.us = micros(); nFull++; events.push(e); }
+    }
     else nUnknown++;
     return true;
   }
@@ -104,16 +108,16 @@ protected:
   void hid_input_begin(uint32_t, uint32_t, int, int hi) override { top = hi; }
   void hid_input_data(uint32_t usage, int32_t v) override {
     switch (usage) {
-      case 0x10030: e.x = scale(v, IT640_MAX_X); break;
-      case 0x10031: e.y = scale(v, IT640_MAX_Y); break;
-      case 0xD0030: e.p = scale(v, IT640_MAX_P); break;
+      case 0x10030: e.x = scale(v, PAD_MAX_X); break;
+      case 0x10031: e.y = scale(v, PAD_MAX_Y); break;
+      case 0xD0030: e.p = scale(v, PAD_MAX_P); break;
       case 0xD003D: e.tx = v; break;
       case 0xD003E: e.ty = v; break;
       case 0xD0032: inRange = v; break;
       case 0xD0042: if (v) e.bits |= PEN_TIP; break;
       case 0xD0044: if (v) e.bits |= PEN_BTN1; break;
       case 0xD005A: if (v) e.bits |= PEN_BTN2; break;
-      case 0xD0045: if (v) e.bits |= PEN_ERASER; break;
+      case 0xD0045: if (v) e.bits |= PEN_BTN2; break;     // this tablet reports button 2 as "eraser"
     }
   }
   void hid_input_end() override {
@@ -131,6 +135,7 @@ USBHub hub1(usb), hub2(usb);                  // in case the tablet contains a h
 USBHIDParser hid1(usb), hid2(usb), hid3(usb), hid4(usb);
 FullPen fullPen(usb);
 StdPen stdPen(usb);
+Epaper epaper;
 
 bool started = false; int tries = 0; uint32_t tryAt = 0, stdAtTry = 0, fullAtTry = 0;
 
@@ -144,7 +149,7 @@ void sendStart() {
 void describe() {
   if (!spy.vid) { Serial.println("# no USB device has finished connecting yet"); return; }
   Serial.printf("# device %04X:%04X class %02X \"%s\"%s\n", spy.vid, spy.pid, spy.cls, spy.name,
-    spy.vid == VID && spy.pid == PID ? " = IT640" : spy.cls == 9 ? " = hub" : " (not an IT640)");
+    spy.vid == VID && spy.pid == PID ? " = pen tablet" : spy.cls == 9 ? " = hub" : " (not a 28BD:0914)");
   for (int i = 0; i + 1 < spy.len && spy.desc[i] >= 2 && i + spy.desc[i] <= spy.len; i += spy.desc[i]) {
     const uint8_t *d = spy.desc + i;
     if (d[1] == 4 && d[0] >= 9) Serial.printf("#   interface %d: class %02X/%02X/%02X, %d endpoints\n", d[2], d[5], d[6], d[7], d[4]);
@@ -156,20 +161,27 @@ void status() {
   uint32_t port = USB2_PORTSC1; bool there = port & 1;
   static const char *speeds[4] = {"12", "1.5", "480", "?"};
   const char *mode = nFull != fullAtTry ? "full" : nStd != stdAtTry ? "standard" : "none";
-  Serial.printf("S port=%d speed=%s dev=%04X:%04X full=%d std=%d mode=%s packets=%lu unknown=%lu lost=%lu\n",
+  Serial.printf("S port=%d speed=%s dev=%04X:%04X full=%d std=%d mode=%s packets=%lu unknown=%lu lost=%lu epd=%d frames=%lu framems=%lu\n",
     there, there ? speeds[(port >> 26) & 3] : "0", there ? spy.vid : 0, there ? spy.pid : 0,
-    (bool)fullPen, (bool)stdPen, mode, nFull + nStd, nUnknown, events.lost + raws.lost);
+    (bool)fullPen, (bool)stdPen, mode, nFull + nStd, nUnknown, events.lost + raws.lost, epaper.ok, epaper.frames, epaper.frameMs);
 }
 
 void setup() {
   pinMode(LED_BUILTIN, OUTPUT);
   Serial.begin(115200);
   while (!Serial && millis() < 2000) {}
-  Serial.println("# IT640 reader, waiting for the tablet");
+  Serial.println("# pen tablet reader, waiting for the tablet");
   usb.begin();
+  epaper.begin([](const void *) { service(); });
 }
 
 void loop() {
+  service();
+  epaper.update();
+}
+
+// Everything except drawing. Also runs while the display is busy.
+void service() {
   usb.Task();
 
   if (!(USB2_PORTSC1 & 1)) spy.vid = spy.pid = 0;
@@ -182,6 +194,7 @@ void loop() {
 
   PenEvent e;
   for (int n = 0; n < 32 && events.pop(e); n++) {
+    epaper.add(e);
     digitalWriteFast(LED_BUILTIN, e.kind == PEN_POS);
     if (e.kind == PEN_POS) Serial.printf("P,%lu,%ld,%ld,%ld,%d,%d,%d\n", e.us, e.x, e.y, e.p, e.tx, e.ty, e.bits);
     if (e.kind == PEN_OUT) Serial.printf("O,%lu\n", e.us);
@@ -198,7 +211,7 @@ void loop() {
   if (sinceStatus >= 1000) { sinceStatus = 0; status(); }
 
   if (Serial.available()) switch (Serial.read()) {
-    case 'i': if (fullPen) sendStart(); else Serial.println("# no IT640 connected"); break;
+    case 'i': if (fullPen) sendStart(); else Serial.println("# no 28BD:0914 connected"); break;
     case 'r': rawOn = !rawOn; Serial.printf("# raw data %s\n", rawOn ? "on" : "off"); break;
     case 'd': describe(); break;
   }

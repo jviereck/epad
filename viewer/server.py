@@ -2,7 +2,7 @@
 # requires-python = ">=3.9"
 # dependencies = ["pyserial"]
 # ///
-"""Shows the IT640 pen in the browser. Reads the Teensy's serial lines (firmware/it640) and streams them to a web page.
+"""Shows the XPPen tablet pen in the browser. Reads the Teensy's serial lines (firmware/it640) and streams them to a web page.
 
     .venv/bin/python viewer/server.py                          find the Teensy by itself
     .venv/bin/python viewer/server.py --port /dev/cu.usbmodem1 use this port
@@ -210,7 +210,7 @@ def make_handler(hub, source):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="IT640 pen viewer")
+    ap = argparse.ArgumentParser(description="Pen tablet viewer")
     ap.add_argument("--port", help="serial port of the Teensy (default: find it)")
     ap.add_argument("--record", type=Path, help="append everything received to this file")
     ap.add_argument("--replay", type=Path, help="play a recorded file instead of using a Teensy")
