@@ -3,7 +3,7 @@
    DESPI-C02   3.3V   GND   SDI   SCK   CS   D/C   RES   BUSY       RESE switch: 2.2
    Teensy      3.3V   GND   26    27    7    8     9     10         leave pin 1 open, SPI1 takes it
 
-   The display lies centered on the tablet, both in landscape. The tip draws, the lower pen button clears the
+   The display lies on the tablet at EPD_LEFT_MM, EPD_BOTTOM_MM, both in landscape. The tip draws, the lower pen button clears the
    drawing. Every pen position goes into the drawing, also while the display is busy, so lines appear late but complete.
 
    EPD_PULSES true:  new pixels darken over PULSES short refreshes (pulse_lut.h), lines grow about every 60 ms.
@@ -21,6 +21,7 @@
 
 const bool EPD_UPSIDE_DOWN = true;            // the display is mounted rotated by 180 degrees
 const float EPD_W_MM = 117.668f, EPD_H_MM = 86.972f, PAD_STEP_MM = 0.005f;
+const float EPD_LEFT_MM = 5.5f, EPD_BOTTOM_MM = -0.5f;   // from the pen area's lower left corner to the picture's; also in viewer/index.html
 const uint8_t CLEAR_BUTTON = PEN_BTN1;        // PEN_BTN2 for the other button
 const bool EPD_PULSES = true;
 // Seen on this panel: 1 pulse light gray, 2 darker gray, 2 to 6 similar but a full refresh still darkens them.
@@ -215,8 +216,8 @@ public:
   void add(const PenEvent &e) {
     if (!ok || e.kind == PEN_KEYS || e.kind == PEN_NONE) return;
     if (e.kind != PEN_POS) { pen.on = tip = button = stroke = false; return; }
-    int x = lroundf((e.x * PAD_STEP_MM - (PAD_MAX_X * PAD_STEP_MM - EPD_W_MM) / 2) * W / EPD_W_MM);
-    int y = lroundf((e.y * PAD_STEP_MM - (PAD_MAX_Y * PAD_STEP_MM - EPD_H_MM) / 2) * H / EPD_H_MM);
+    int x = lroundf((e.x * PAD_STEP_MM - EPD_LEFT_MM) * W / EPD_W_MM);
+    int y = lroundf((e.y * PAD_STEP_MM - (PAD_MAX_Y * PAD_STEP_MM - EPD_BOTTOM_MM - EPD_H_MM)) * H / EPD_H_MM);
     if (EPD_UPSIDE_DOWN) { x = W - 1 - x; y = H - 1 - y; }
     pen.x = x; pen.y = y; pen.on = x > -R && x < W + R && y > -R && y < H + R;
     tip = e.bits & PEN_TIP;

@@ -52,6 +52,7 @@ dd { margin:0; text-align:right; font-variant-numeric:tabular-nums }
 </aside>
 <script>
 const W = 160, H = 100, STEP = 0.005, PMAX = 8191, DISP = [117.668, 86.972];
+const DISP_LEFT = 5.5, DISP_BOTTOM = -0.5;   // display position in mm, as in firmware/it640/epaper.h
 const $ = id => document.getElementById(id), ink = $('ink'), over = $('over');
 const g = ink.getContext('2d'), o = over.getContext('2d');
 let k = 1, colors = {}, segs = [], last = null, pen = null, recent = [], gaps = 0, status = {}, link = {}, dirty = true;
@@ -133,7 +134,7 @@ function overlay() {
   o.clearRect(0, 0, over.width, over.height);
   if ($('outline').checked) {
     o.setLineDash([2 * k, 1.5 * k]); o.lineWidth = 0.25 * k; o.strokeStyle = colors.soft;
-    o.strokeRect((W - DISP[0]) / 2 * k, (H - DISP[1]) / 2 * k, DISP[0] * k, DISP[1] * k); o.setLineDash([]);
+    o.strokeRect(DISP_LEFT * k, (H - DISP_BOTTOM - DISP[1]) * k, DISP[0] * k, DISP[1] * k); o.setLineDash([]);
   }
   if (!pen) return;
   const x = pen.x * k, y = pen.y * k; o.strokeStyle = colors.accent; o.lineWidth = 0.35 * k;

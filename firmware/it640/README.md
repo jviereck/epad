@@ -19,7 +19,8 @@ Check the colors with a multimeter: swapped 5V and GND can destroy the tablet.
 Plug the tablet in with its own USB cable, and the Teensy into the PC with its Micro USB port.
 
 ## Wiring the e-paper
-GDEH0576T81 (5.76", 920 x 680) on a DESPI-C02 with its RESE switch at 2.2. It lies centered on the tablet, rotated by 180 degrees.
+GDEH0576T81 (5.76", 920 x 680) on a DESPI-C02 with its RESE switch at 2.2. It is rotated by 180 degrees and its
+picture starts 5.5 mm right of the pen area's lower left corner and 0.5 mm below it (`EPD_LEFT_MM`, `EPD_BOTTOM_MM` in `epaper.h`).
 
 | DESPI-C02 | 3.3V | GND | SDI | SCK | CS | D/C | RES | BUSY |
 |---|---|---|---|---|---|---|---|---|
