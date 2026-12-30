@@ -1,0 +1,5 @@
+value,footprint,qty per board,refs,note
+TMUX1108PW,TSSOP-16_4.4x5mm_P0.65mm,2,U1 U2,TMUX1108PWR
+SM10B-SRSS-TB(LF)(SN),JST_SH_SM10B-SRSS-TB_1x10-1MP_P1.00mm_Horizontal,1,J1,JST SH 10-pin side entry; cable must connect pin 1 to pin 1
+100nF,C_0603_1608Metric,2,C_1 C_2,
+100k,R_0603_1608Metric,2,R_1 R_2,

@@ -1,0 +1,26 @@
+10,1276-1048-1-ND,driver:C_ADC; extras:spare
+2,399-C0805C106K8RAC3123CT-ND,driver:C_P1; driver:C_P2
+3,490-3045-1-ND,driver:C_TX; extras:spare
+1,445-C2012X5R1A226M125AECT-ND,driver:C_V1
+4,445-12539-1-ND,driver:C_V3; extras:spare
+3,490-1014-1-ND,driver:FB1; extras:spare
+2,S7022-ND,driver:J4; driver:J5
+1,732-5321-ND,driver:J6
+1,35-PRPC002SAAN-RC-ND,driver:JP1
+2,587-3067-1-ND,driver:L_TX; extras:spare
+10,311-47.0HRCT-ND,driver:R_ADC; extras:spare
+10,311-1.10KHRCT-ND,driver:R_F1; driver:R_F2; extras:spare
+10,311-220HRCT-ND,driver:R_G1; extras:spare
+10,13-RC0603FR-101KLCT-ND,driver:R_G2; driver:R_V1; driver:R_V2 (+1 more)
+10,P270HCT-ND,driver:R_G3; driver:R_TX1 (+4 more)
+1,296-SN74AC244PWRCT-ND,driver:U7
+1,296-TMUX1119DBVRCT-ND,driver:U8
+2,296-26279-1-ND,driver:U9; driver:U10
+1,1568-20359-ND,extras:extra
+2,35-PRPC024SAAN-RC-ND,extras:extra
+3,455-3727-ND,extras:extra
+1,S9337-ND,extras:extra
+16,311-1344-1-ND,sensor:C_1; sensor:C_2; driver:C_U7 (+5 more)
+6,455-SM10B-SRSS-TBCT-ND,sensor:J1; driver:J1; driver:J2; driver:J3
+12,541-100KHCT-ND,sensor:R_1; sensor:R_2; driver:R_PD1 (+2 more)
+6,296-53256-1-ND,sensor:U1; sensor:U2

@@ -1,0 +1,27 @@
+Digi-Key Part Number,Quantity,Manufacturer Part Number,Manufacturer,Customer Reference,Description,Value,Footprint
+1276-1048-1-ND,10,CL10C221JB8NNNC,Samsung,"driver:C_ADC, extras:spare",220pF C0G,220pF C0G,Capacitor_SMD:C_0603_1608Metric
+399-C0805C106K8RAC3123CT-ND,2,C0805C106K8RAC3123,KEMET,"driver:C_P1, driver:C_P2",10uF,10uF,Capacitor_SMD:C_0805_2012Metric
+490-3045-1-ND,3,GRM2165C1H392JA01D,Murata,"driver:C_TX, extras:spare",3.9nF C0G,3.9nF C0G,Capacitor_SMD:C_0805_2012Metric
+445-C2012X5R1A226M125AECT-ND,1,C2012X5R1A226M125AE,TDK,driver:C_V1,22uF,22uF,Capacitor_SMD:C_0805_2012Metric
+445-12539-1-ND,4,CGA3E1X7R1C105K080AC,TDK,"driver:C_V3, extras:spare",local VMID reservoir at the amplifier input,1uF,Capacitor_SMD:C_0603_1608Metric
+490-1014-1-ND,3,BLM18AG601SN1D,Murata,"driver:FB1, extras:spare",600R@100MHz,600R@100MHz,Inductor_SMD:L_0603_1608Metric
+S7022-ND,2,PPTC241LFBN-RC,Sullins,"driver:J4, driver:J5","Teensy 4.1, VIN..33 row",TEENSY ANALOG SIDE,Connector_PinSocket_2.54mm:PinSocket_1x24_P2.54mm_Vertical
+732-5321-ND,1,61300811121,Wurth Elektronik,driver:J6,jumper wires to the DESPI-C02,DISPLAY,Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical
+35-PRPC002SAAN-RC-ND,1,PRPC002SAAN-RC,Sullins,driver:JP1,"fitted = x36, open = x12",HIGH GAIN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical
+587-3067-1-ND,2,CBC3225T220KR,Taiyo Yuden,"driver:L_TX, extras:spare",">= 100 mA,  2 ohm",22uH,Inductor_SMD:L_1210_3225Metric
+311-47.0HRCT-ND,10,RC0603FR-0747RL,YAGEO,"driver:R_ADC, extras:spare",47,47,Resistor_SMD:R_0603_1608Metric
+311-1.10KHRCT-ND,10,RC0603FR-071K1L,YAGEO,"driver:R_F1, driver:R_F2, extras:spare",1.1k,1.1k,Resistor_SMD:R_0603_1608Metric
+311-220HRCT-ND,10,RC0603FR-07220RL,YAGEO,"driver:R_G1, extras:spare",220,220,Resistor_SMD:R_0603_1608Metric
+13-RC0603FR-101KLCT-ND,10,RC0603FR-101KL,YAGEO,"driver:R_G2, driver:R_V1, driver:R_V2 (+1 more)",1k,1k,Resistor_SMD:R_0603_1608Metric
+P270HCT-ND,10,ERJ-3EKF2700V,Panasonic,"driver:R_G3, driver:R_TX1 (+4 more)",four in parallel = 68 ohm; shares the load between driver outputs,270,Resistor_SMD:R_0603_1608Metric
+296-SN74AC244PWRCT-ND,1,SN74AC244PWR,Texas Instruments,driver:U7,transmit driver,SN74AC244PW,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm
+296-TMUX1119DBVRCT-ND,1,TMUX1119DBVR,Texas Instruments,driver:U8,"amplifier input: VMID while sending, BUS while listening",TMUX1119DBV,Package_TO_SOT_SMD:SOT-23-6
+296-26279-1-ND,2,OPA354AIDBVR,Texas Instruments,"driver:U9, driver:U10",100 MHz amplifier (OPA365 also fits),OPA354DBV,Package_TO_SOT_SMD:SOT-23-5
+1568-20359-ND,1,20359,SparkFun,extras:extra,"Teensy 4.1 without Ethernet, no pins fitted",,
+35-PRPC024SAAN-RC-ND,2,PRPC024SAAN-RC,Sullins,extras:extra,24-pin strips to solder on the Teensy,,
+455-3727-ND,3,A10SR10SR30K152A,JST,extras:extra,"10-pin sensor cable 152 mm, wired 1 to 1 (the ...B version is reversed)",,
+S9337-ND,1,QPC02SXGN-RC,Sullins,extras:extra,jumper for HIGH GAIN,,
+311-1344-1-ND,16,CC0603KRX7R9BB104,YAGEO,"sensor:C_1, sensor:C_2, driver:C_U7 (+5 more)",switch supply,100nF,Capacitor_SMD:C_0603_1608Metric
+455-SM10B-SRSS-TBCT-ND,6,SM10B-SRSS-TB,JST,"sensor:J1, driver:J1, driver:J2, driver:J3",10-way JST SH socket,TO DRIVER,Connector_JST:JST_SH_SM10B-SRSS-TB_1x10-1MP_P1.00mm_Horizontal
+541-100KHCT-ND,12,CRCW0603100KFKEA,Vishay Dale,"sensor:R_1, sensor:R_2, driver:R_PD1 (+2 more)",switch off when unplugged,100k,Resistor_SMD:R_0603_1608Metric
+296-53256-1-ND,6,TMUX1108PWR,Texas Instruments,"sensor:U1, sensor:U2",coil switch,TMUX1108PW,Package_SO:TSSOP-16_4.4x5mm_P0.65mm

@@ -1,0 +1,5 @@
+value,footprint,qty per board,refs,note
+TMUX1108PW,TSSOP-16_4.4x5mm_P0.65mm,2,U1 U2,TMUX1108PWR
+2x5 header 1.27 mm SMD,PinHeader_2x05_P1.27mm_Vertical_SMD,1,J1,cable to the driver
+100nF,C_0603_1608Metric,2,C_1 C_2,
+100k,R_0603_1608Metric,2,R_1 R_2,
