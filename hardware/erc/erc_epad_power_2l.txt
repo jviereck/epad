@@ -1,0 +1,125 @@
+ERC report (2026-12-31T08:30:53, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /epad_power/
+[label_dangling]: Label not connected
+    ; error
+    @(73.66 mm, 35.56 mm): Label 'VSYS'
+[label_dangling]: Label not connected
+    ; error
+    @(73.66 mm, 38.10 mm): Label 'VBAT'
+[pin_not_connected]: Pin not connected
+    ; error
+    @(35.56 mm, 40.64 mm): Symbol U2 Pin 15 [ITERM, Input, Line]
+[pin_not_driven]: Input pin not driven by any Output pins
+    ; error
+    @(35.56 mm, 40.64 mm): Symbol U2 Pin 15 [ITERM, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(35.56 mm, 48.26 mm): Symbol U2 Pin 14 [TMR, Input, Line]
+[pin_not_driven]: Input pin not driven by any Output pins
+    ; error
+    @(35.56 mm, 48.26 mm): Symbol U2 Pin 14 [TMR, Input, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(48.26 mm, 35.56 mm): Symbol U2 Pin 13 [IN, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(180.34 mm, 45.72 mm): Symbol U3 Pin 5 [PG, Open collector, Line]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(120.65 mm, 196.85 mm): Symbol R_BT [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(35.56 mm, 166.37 mm): Symbol R_E2 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(35.56 mm, 271.78 mm): Symbol R_52 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(80.01 mm, 166.37 mm): Symbol R_CH [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'epad_main'
+    ; warning
+    @(120.65 mm, 40.64 mm): Symbol U6 [MAX17048]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(124.46 mm, 166.37 mm): Symbol R_PG [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(124.46 mm, 219.71 mm): Symbol R_B1 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(170.18 mm, 219.71 mm): Symbol R_B2 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(170.18 mm, 271.78 mm): Symbol R_TL [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'epad_main'
+    ; warning
+    @(195.58 mm, 40.64 mm): Symbol U3 [TPS63802DLA]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(214.63 mm, 166.37 mm): Symbol R_AL [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(214.63 mm, 271.78 mm): Symbol R_TE [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(219.71 mm, 114.30 mm): Symbol R_IS [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(260.35 mm, 166.37 mm): Symbol R_SC [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(260.35 mm, 271.78 mm): Symbol R_TF [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(265.43 mm, 114.30 mm): Symbol R_IL [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'epad_main'
+    ; warning
+    @(271.78 mm, 38.10 mm): Symbol U4 [TPS61023DRL]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(304.80 mm, 166.37 mm): Symbol R_SD [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(309.88 mm, 114.30 mm): Symbol R_TS [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'epad_main'
+    ; warning
+    @(346.71 mm, 38.10 mm): Symbol U5 [TPS2553DBV]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(355.60 mm, 114.30 mm): Symbol R_E1 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(394.97 mm, 219.71 mm): Symbol R_51 [R]
+
+***** Sheet /
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(195.58 mm, 173.99 mm): Symbol #PWR0a31 Pin 1 [Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(259.08 mm, 63.50 mm): Symbol U8 Pin 3 [PC15, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(309.88 mm, 60.96 mm): Symbol U8 Pin 8 [PA1, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(309.88 mm, 63.50 mm): Symbol U8 Pin 9 [PA2, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(309.88 mm, 66.04 mm): Symbol U8 Pin 10 [PA3, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(309.88 mm, 81.28 mm): Symbol U8 Pin 16 [PA9/PA11, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(309.88 mm, 83.82 mm): Symbol U8 Pin 17 [PA10/PA12, Bidirectional, Line]
+
+ ** ERC messages: 37  Errors 15  Warnings 22
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

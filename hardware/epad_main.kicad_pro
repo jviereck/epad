@@ -331,7 +331,7 @@
       },
       {
         "netclass": "Power",
-        "pattern": "/+5V"
+        "pattern": "/epad_power/+5V"
       },
       {
         "netclass": "Power",

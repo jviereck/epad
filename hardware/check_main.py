@@ -5,7 +5,7 @@ b = p.LoadBoard(sys.argv[1]); mm = p.ToMM; bad = []
 net = {}
 for f in b.GetFootprints():
     for d in f.Pads():
-        if d.GetNumber(): net.setdefault((f.GetReference(), d.GetNumber()), set()).add(d.GetNetname().lstrip("/"))
+        if d.GetNumber(): net.setdefault((f.GetReference(), d.GetNumber()), set()).add(d.GetNetname() if d.GetNetname().startswith("unconnected") else d.GetNetname().split("/")[-1])
 def N(ref, pin): return "/".join(sorted(net.get((ref, str(pin)), {"missing"})))
 def ck(ok, msg): print("ok  " if ok else "BAD ", msg); ok or bad.append(msg)
 WANT = {
@@ -18,6 +18,12 @@ WANT = {
  "J5": "2:DISP_GDR 3:DISP_RESE 5:DISP_VSH2 8:GND 9:DISP_BUSY 10:DISP_RST 11:DISP_DC 12:DISP_CS 13:DISP_SCK 14:DISP_MOSI 15:+3V3 16:+3V3 17:GND 18:DISP_VDD 20:DISP_VSH1 21:PREVGH 22:DISP_VSL 23:PREVGL 24:DISP_VCOM",
  "J6": "1:SD_D2 2:SD_D3 3:SD_CMD 4:SD_3V3 5:SD_CLK 6:GND 7:SD_D0 8:SD_D1 9:GND 10:SD_CD", "D4": "1:USBC_DP 2:GND 3:USBC_DM 4:USBC_DM 5:VBUS 6:USBC_DP", "D5": "1:TAB_DP 2:GND 3:TAB_DM 4:TAB_DM 5:+5V_TAB 6:TAB_DP"}
 NC = {"U1": [12, 21, 22, 26, 39, *range(42, 54), *range(56, 62)], "U2": [14, 15], "U3": [5], "U7": [4], "J1": ["A8", "B8"], "J5": [1, 4, 6, 7, 19]}
+if not b.FindFootprintByReference("U1"):                 # the power board has its own J1, J2 and an STM32G030 (pins: ST datasheet DS12991, figure 4)
+    WANT.update({"J1": "1:VBUS 2:GND 3:+5V_TAB", "J2": "1:GND 2:+3V3 3:I2C_SDA 4:I2C_SCL",
+     "U8": "1:I2C_SDA 4:+3V3 5:GND 6:NRST 7:GAUGE_ALRT 8:CHG_N 11:PGOOD_N 12:CHG_EN1 13:CHG_EN2 14:TAB_5V_EN 15:TAB_FAULT_N 18:SWDIO 19:SWCLK 20:I2C_SCL"}); NC["U8"] = [2, 3, 9, 10, 16, 17]
+if b.FindFootprintByReference("SW2") and not b.FindFootprintByReference("U1"):      # two-layer version: other STM32 pins, two buttons
+    WANT.update({"U8": "1:I2C_SDA 2:GAUGE_ALRT 4:+3V3 5:GND 6:NRST 7:TAB_FAULT_N 11:TAB_5V_EN 12:CHG_N 13:PGOOD_N 14:CHG_EN1 15:CHG_EN2 18:SWDIO 19:SWCLK 20:I2C_SCL", "SW1": "1:NRST 2:GND", "SW2": "1:BOOT_SW 2:SWCLK", "R_BT": "1:+3V3 2:BOOT_SW"}); NC["U8"] = [3, 8, 9, 10, 16, 17]
+HAS = {f.GetReference() for f in b.GetFootprints()}; WANT = {r: t for r, t in WANT.items() if r in HAS}; NC = {r: t for r, t in NC.items() if r in HAS and not (r == "J1" and "U1" not in HAS)}
 n = 0
 for r, t in WANT.items():
     for pn in t.split():
@@ -32,21 +38,22 @@ ck(have == seen, f"{n} chip and connector pins compared, none left out {sorted(h
 
 def val(ref): v = b.FindFootprintByReference(ref).GetValue(); return float(v.rstrip("kM")) * {"k": 1e3, "M": 1e6}.get(v[-1], 1)
 def across(ref, a, c): ck({N(ref, 1), N(ref, 2)} == {a, c}, f"{ref} = {b.FindFootprintByReference(ref).GetValue()} sits between {a} and {c}")
-for q in (("R_B1", "+3V3", "FB_3V3"), ("R_B2", "FB_3V3", "GND"), ("R_51", "+5V", "FB_5V"), ("R_52", "FB_5V", "GND"), ("R_IS", "CHG_ISET", "GND"), ("R_IL", "CHG_ILIM", "GND"), ("R_TL", "TAB_ILIM", "GND"), ("R_W1", "+3V3", "WAKE"), ("R_W2", "WAKE_BTN", "WAKE"), ("C_W", "WAKE", "GND"), ("R_TE", "TAB_5V_EN", "GND"), ("R_SE", "SD_PWR_EN", "GND"), ("R_RS", "DISP_RESE", "GND"), ("R_GD", "DISP_GDR", "GND"), ("L_D", "+3V3", "DISP_SW"), ("C_DP", "DISP_SW", "DISP_PUMP")): across(*q)
+for q in (("R_B1", "+3V3", "FB_3V3"), ("R_B2", "FB_3V3", "GND"), ("R_51", "+5V", "FB_5V"), ("R_52", "FB_5V", "GND"), ("R_IS", "CHG_ISET", "GND"), ("R_IL", "CHG_ILIM", "GND"), ("R_TL", "TAB_ILIM", "GND"), ("R_W1", "+3V3", "WAKE"), ("R_W2", "WAKE_BTN", "WAKE"), ("C_W", "WAKE", "GND"), ("R_TE", "TAB_5V_EN", "GND"), ("R_SE", "SD_PWR_EN", "GND"), ("R_RS", "DISP_RESE", "GND"), ("R_GD", "DISP_GDR", "GND"), ("L_D", "+3V3", "DISP_SW"), ("C_DP", "DISP_SW", "DISP_PUMP")):
+    if q[0] in HAS or "U1" in HAS: across(*q)
 v = .5*(1+val("R_B1")/val("R_B2")); ck(3.2 < v < 3.4, f"3.3 V supply: {v:.2f} V"); v = .595*(1+val("R_51")/val("R_52")); ck(4.75 < v < 5.25, f"tablet supply: {v:.2f} V")
 v = 890/val("R_IS"); ck(.4 < v < .55, f"charge current: {v:.2f} A"); v = 1720/val("R_IL"); ck(v <= 1.5, f"highest USB input current with ILIM selected: {v:.2f} A"); ck(abs(val("R_TL")-49900) < 1, "tablet limit: 49.9k = 0.48-0.57 A (datasheet table)")
 v = 5.25*val("R_E2")/(val("R_E1")+val("R_E2")); ck(1.4 < v < 3.3, f"EN1 with USB plugged in: at most {v:.2f} V")
 
 # copper: antenna end free on all layers, every part's own keep-out where the part is
-z = [z for z in b.Zones() if z.GetZoneName() == "antenna end"]; ck(len(z) == 1, "antenna keep-out on the board"); x1 = p.FromMM(56.05)
+z = [z for z in b.Zones() if z.GetZoneName() == "antenna end"]; "U1" in HAS and ck(len(z) == 1, "antenna keep-out on the board"); x1 = p.FromMM(56.05)
 for z in b.Zones():
-    if z.GetIsRuleArea(): continue
+    if z.GetIsRuleArea() or "U1" not in HAS: continue
     l = z.GetLayerSet().Seq()[0]; poly = z.GetFilledPolysList(l); ck(poly.OutlineCount() > 0 and poly.BBox().GetLeft() >= x1 - 1000, f"{b.GetLayerName(l)} pour filled, starts at x = {mm(poly.BBox().GetLeft()):.2f} (antenna ends at 56.05)")
-ck(all(min(t.GetStart().x, t.GetEnd().x) - t.GetWidth(p.F_Cu)/2 >= x1 if t.GetClass() == "PCB_VIA" else min(t.GetStart().x, t.GetEnd().x) - t.GetWidth()/2 >= x1 for t in b.GetTracks()), "no track or via in the antenna end")
+"U1" in HAS and ck(all(min(t.GetStart().x, t.GetEnd().x) - t.GetWidth(p.F_Cu)/2 >= x1 if t.GetClass() == "PCB_VIA" else min(t.GetStart().x, t.GetEnd().x) - t.GetWidth()/2 >= x1 for t in b.GetTracks()), "no track or via in the antenna end")
 for f in b.GetFootprints():
     for z in f.Zones(): ck(f.GetBoundingBox(False).Inflate(p.FromMM(.5)).Contains(z.GetBoundingBox()) if f.GetBoundingBox(False).Inflate(p.FromMM(.5)) else True, f"{f.GetReference()} keep-out sits on the part")
 L = {}
 for t in b.GetTracks():
-    if t.GetClass() != "PCB_VIA": L[t.GetNetname().lstrip("/")] = L.get(t.GetNetname().lstrip("/"), 0) + mm(t.GetLength())
-for a, c in (("TAB_DP", "TAB_DM"), ("USBC_DP", "USBC_DM")): ck(abs(L[a]-L[c]) < 3, f"{a}/{c}: {L[a]:.1f} / {L[c]:.1f} mm of track")
+    if t.GetClass() != "PCB_VIA": L[t.GetNetname().split("/")[-1]] = L.get(t.GetNetname().split("/")[-1], 0) + mm(t.GetLength())
+for a, c in (("TAB_DP", "TAB_DM"), ("USBC_DP", "USBC_DM")): "U1" in HAS and ck(abs(L[a]-L[c]) < 3, f"{a}/{c}: {L[a]:.1f} / {L[c]:.1f} mm of track")
 print(f"{len(bad)} problem(s)"); sys.exit(bool(bad))

@@ -8,7 +8,6 @@ In deep sleep only +3V3 stays on; GPIO2 (WAKE) wakes the pad. +5V and SD_3V3 are
 
 | Lib ID | Source |
 |---|---|
-| `Battery_Management:BQ24074RGT` | `${KS}/Battery_Management.kicad_sym` |
 | `Connector:Micro_SD_Card_Det_Hirose_DM3AT` | `${KS}/Connector.kicad_sym` |
 | `Connector:TestPoint` | `${KS}/Connector.kicad_sym` |
 | `Connector:USB_C_Receptacle_USB2.0_16P` | `${KS}/Connector.kicad_sym` |
@@ -24,11 +23,7 @@ In deep sleep only +3V3 stays on; GPIO2 (WAKE) wakes the pad. +5V and SD_3V3 are
 | `Switch:SW_Push` | `${KS}/Switch.kicad_sym` |
 | `Transistor_FET:Si1308EDL` | `${KS}/Transistor_FET.kicad_sym` |
 | `epad_main:ESP32-S31-WROOM-1` | `epad_main.kicad_sym` |
-| `epad_main:MAX17048` | `epad_main.kicad_sym` |
 | `epad_main:TPS22918DBV` | `epad_main.kicad_sym` |
-| `epad_main:TPS2553DBV` | `epad_main.kicad_sym` |
-| `epad_main:TPS61023DRL` | `epad_main.kicad_sym` |
-| `epad_main:TPS63802DLA` | `epad_main.kicad_sym` |
 
 ## Defaults
 
@@ -37,6 +32,12 @@ In deep sleep only +3V3 stays on; GPIO2 (WAKE) wakes the pad. +5V and SD_3V3 are
 | `R_` | `Device:R` | `Resistor_SMD:R_0603_1608Metric` |
 | `C_` | `Device:C` | `Capacitor_SMD:C_0603_1608Metric` |
 | `L_` | `Device:L` | `Inductor_SMD:L_Murata_DFE201610P` |
+
+## Sub-sheets
+
+| Sub-sheet | Description |
+|---|---|
+| `epad_power` | battery, charger, gauge, 3.3 V, 5 V |
 
 ### 2.1 Active components and connectors
 
@@ -49,12 +50,6 @@ In deep sleep only +3V3 stays on; GPIO2 (WAKE) wakes the pad. +5V and SD_3V3 are
 | J4 | CASE BUTTON | optional wake button in the case | `Connector_Generic_MountingPin:Conn_01x02_MountingPin` | `Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal` | `SM02B-SRSS-TB` | `JST` | `455-SM02B-SRSS-TBCT-ND` |
 | J1 | USB-C | charging and flashing | `Connector:USB_C_Receptacle_USB2.0_16P` | `Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal` | `USB4105-GF-A` | `GCT` | `2073-USB4105-GF-ACT-ND` |
 | D4 | USBLC6-2SC6 | static protection of the USB-C data lines | `Power_Protection:USBLC6-2SC6` | `Package_TO_SOT_SMD:SOT-23-6` | `USBLC6-2SC6` | `STMicroelectronics` | `497-5235-1-ND` |
-| U2 | BQ24074RGT | charger with power path | `Battery_Management:BQ24074RGT` | `Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm` | `BQ24074RGTR` | `Texas Instruments` | `296-38873-1-ND` |
-| J3 | BATTERY | protected single-cell LiPo; polarity differs between sellers | `Connector_Generic_MountingPin:Conn_01x02_MountingPin` | `Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal` | `S2B-PH-SM4-TB` | `JST` | `455-S2B-PH-SM4-TBCT-ND` |
-| U6 | MAX17048 | battery gauge | `epad_main:MAX17048` | `Package_DFN_QFN:TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.2mm` | `MAX17048G+T10` | `Analog Devices` | `MAX17048G+T10CT-ND` |
-| U3 | TPS63802DLA | 3.3 V from 2.5-5.5 V | `epad_main:TPS63802DLA` | `epad_main:Texas_DLA0010A_VSON-HR-10_2x3mm` | `TPS63802DLAR` | `Texas Instruments` | `296-TPS63802DLARCT-ND` |
-| U4 | TPS61023DRL | 5 V boost | `epad_main:TPS61023DRL` | `Package_TO_SOT_SMD:SOT-563` | `TPS61023DRLR` | `Texas Instruments` | `296-TPS61023DRLRCT-ND` |
-| U5 | TPS2553DBV | current limit for the tablet, 0.52 A | `epad_main:TPS2553DBV` | `Package_TO_SOT_SMD:SOT-23-6` | `TPS2553DBVR` | `Texas Instruments` | `296-32464-1-ND` |
 | J2 | TABLET | pen tablet USB: 5V D- D+ GND | `Connector_Generic_MountingPin:Conn_01x04_MountingPin` | `Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal` | `SM04B-SRSS-TB` | `JST` | `455-SM04B-SRSS-TBCT-ND` |
 | D5 | USBLC6-2SC6 | static protection of the tablet data lines | `Power_Protection:USBLC6-2SC6` | `Package_TO_SOT_SMD:SOT-23-6` | `USBLC6-2SC6` | `STMicroelectronics` | `497-5235-1-ND` |
 | J6 | MICROSD | microSD card, inserted from the right board edge | `Connector:Micro_SD_Card_Det_Hirose_DM3AT` | `Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5` | `DM3AT-SF-PEJM5` | `Hirose` | `HR1964CT-ND` |
@@ -96,37 +91,6 @@ In deep sleep only +3V3 stays on; GPIO2 (WAKE) wakes the pad. +5V and SD_3V3 are
 | R_CC2 | 5.1k | — | — | — | `RC0603FR-075K1L` | `YAGEO` | `311-5.10KHRCT-ND` |
 | R_CS1 | 10k | — | — | — | `RC0603FR-0710KL` | `YAGEO` | `311-10.0KHRCT-ND` |
 | R_CS2 | 10k | — | — | lets the firmware see how much current the supply offers | `RC0603FR-0710KL` | `YAGEO` | `311-10.0KHRCT-ND` |
-| C_CI | 10uF 25V | `Capacitor_SMD:C_0805_2012Metric` | — | — | `CL21A106KAYNNNE` | `Samsung` | `1276-CL21A106KAYNNNECT-ND` |
-| C_CB | 10uF | `Capacitor_SMD:C_0805_2012Metric` | — | — | `C0805C106K8RAC3123` | `KEMET` | `399-C0805C106K8RAC3123CT-ND` |
-| C_CO | 22uF | `Capacitor_SMD:C_0805_2012Metric` | — | — | `C2012X5R1A226M125AE` | `TDK` | `445-C2012X5R1A226M125AECT-ND` |
-| R_IS | 1.8k | — | — | charge current 890/1800 = 0.49 A | `RC0603FR-071K8L` | `YAGEO` | `311-1.80KHRCT-ND` |
-| R_IL | 1.2k | — | — | input limit 1.34 A, used only when the firmware selects it | `RC0603FR-071K2L` | `YAGEO` | `311-1.20KHRCT-ND` |
-| R_TS | 10k | — | — | no battery thermistor | `RC0603FR-0710KL` | `YAGEO` | `311-10.0KHRCT-ND` |
-| R_E1 | 100k | — | — | EN1 high, EN2 low = 500 mA until the firmware decides | `CRCW0603100KFKEA` | `Vishay Dale` | `541-100KHCT-ND` |
-| R_E2 | 150k | — | — | keeps EN1 at 2.5 V, safe for the processor | `RC0603FR-07150KL` | `YAGEO` | `311-150KHRCT-ND` |
-| R_CH | 100k | — | — | — | `CRCW0603100KFKEA` | `Vishay Dale` | `541-100KHCT-ND` |
-| R_PG | 100k | — | — | — | `CRCW0603100KFKEA` | `Vishay Dale` | `541-100KHCT-ND` |
-| C_G | 1uF | — | — | — | `CGA3E1X7R1C105K080AC` | `TDK` | `445-12539-1-ND` |
-| R_AL | 100k | — | — | — | `CRCW0603100KFKEA` | `Vishay Dale` | `541-100KHCT-ND` |
-| R_SC | 4.7k | — | — | — | `RC0603FR-074K7L` | `YAGEO` | `311-4.70KHRCT-ND` |
-| R_SD | 4.7k | — | — | — | `RC0603FR-074K7L` | `YAGEO` | `311-4.70KHRCT-ND` |
-| L_BB | 0.47uH | `Inductor_SMD:L_Murata_DFE201610P` | — | — | `DFE201612E-R47M=P2` | `Murata` | `490-DFE201612E-R47M=P2CT-ND` |
-| C_BI | 10uF | `Capacitor_SMD:C_0805_2012Metric` | — | — | `C0805C106K8RAC3123` | `KEMET` | `399-C0805C106K8RAC3123CT-ND` |
-| C_BO1 | 22uF | `Capacitor_SMD:C_0805_2012Metric` | — | — | `C2012X5R1A226M125AE` | `TDK` | `445-C2012X5R1A226M125AECT-ND` |
-| C_BO2 | 22uF | `Capacitor_SMD:C_0805_2012Metric` | — | — | `C2012X5R1A226M125AE` | `TDK` | `445-C2012X5R1A226M125AECT-ND` |
-| R_B1 | 511k | — | — | — | `CRCW0603511KFKEA` | `Vishay Dale` | `541-511KHCT-ND` |
-| R_B2 | 91k | — | — | 0.5 V x (1 + 511/91) = 3.31 V | `CRCW060391K0FKEA` | `Vishay Dale` | `541-91.0KHCT-ND` |
-| L_5V | 1uH | `Inductor_SMD:L_Murata_DFE201610P` | — | — | `DFE201612E-1R0M=P2` | `Murata` | `490-16593-1-ND` |
-| C_5I | 10uF | `Capacitor_SMD:C_0805_2012Metric` | — | — | `C0805C106K8RAC3123` | `KEMET` | `399-C0805C106K8RAC3123CT-ND` |
-| C_5O1 | 22uF | `Capacitor_SMD:C_0805_2012Metric` | — | — | `C2012X5R1A226M125AE` | `TDK` | `445-C2012X5R1A226M125AECT-ND` |
-| C_5O2 | 22uF | `Capacitor_SMD:C_0805_2012Metric` | — | — | `C2012X5R1A226M125AE` | `TDK` | `445-C2012X5R1A226M125AECT-ND` |
-| R_51 | 732k | — | — | — | `RC0603FR-07732KL` | `YAGEO` | `311-732KHRCT-ND` |
-| R_52 | 100k | — | — | 0.6 V x (1 + 732/100) = 4.99 V | `CRCW0603100KFKEA` | `Vishay Dale` | `541-100KHCT-ND` |
-| C_TI | 10uF | `Capacitor_SMD:C_0805_2012Metric` | — | — | `C0805C106K8RAC3123` | `KEMET` | `399-C0805C106K8RAC3123CT-ND` |
-| C_TO | 10uF | `Capacitor_SMD:C_0805_2012Metric` | — | — | `C0805C106K8RAC3123` | `KEMET` | `399-C0805C106K8RAC3123CT-ND` |
-| R_TL | 49.9k | — | — | 0.52 A | `RC0603FR-0749K9L` | `YAGEO` | `311-49.9KHRCT-ND` |
-| R_TE | 100k | — | — | off until the firmware runs | `CRCW0603100KFKEA` | `Vishay Dale` | `541-100KHCT-ND` |
-| R_TF | 100k | — | — | — | `CRCW0603100KFKEA` | `Vishay Dale` | `541-100KHCT-ND` |
 | C_S1 | 1uF | — | — | — | `CGA3E1X7R1C105K080AC` | `TDK` | `445-12539-1-ND` |
 | R_SE | 100k | — | — | off until the firmware runs | `CRCW0603100KFKEA` | `Vishay Dale` | `541-100KHCT-ND` |
 | C_S2 | 10uF | `Capacitor_SMD:C_0805_2012Metric` | — | — | `C0805C106K8RAC3123` | `KEMET` | `399-C0805C106K8RAC3123CT-ND` |
@@ -277,87 +241,6 @@ In deep sleep only +3V3 stays on; GPIO2 (WAKE) wakes the pad. +5V and SD_3V3 are
 | 4 | I/O2 | `USBC_DM` |
 | 5 | VBUS | `VBUS` |
 | 6 | I/O1 | `USBC_DP` |
-
-### U2 (U2) — pin-by-pin
-
-| Pin | Name | Net |
-|---|---|---|
-| 1 | TS | `CHG_TS` |
-| 2 | BAT | `VBAT` |
-| 3 | BAT | `VBAT` |
-| 4 | CE | `GND` |
-| 5 | EN2 | `CHG_EN2` |
-| 6 | EN1 | `CHG_EN1` |
-| 7 | PGOOD | `PGOOD_N` |
-| 8 | VSS | `GND` |
-| 9 | CHG | `CHG_N` |
-| 10 | OUT | `VSYS` |
-| 11 | OUT | `VSYS` |
-| 12 | ILIM | `CHG_ILIM` |
-| 13 | IN | `VBUS` |
-| 14 | TMR | (NC) |
-| 15 | ITERM | (NC) |
-| 16 | ISET | `CHG_ISET` |
-| 17 | EP | `GND` |
-
-### J3 (J3) — pin-by-pin
-
-| Pin | Name | Net |
-|---|---|---|
-| 1 | + | `VBAT` |
-| 2 | - | `GND` |
-| MP | MP | `GND` |
-
-### U6 (U6) — pin-by-pin
-
-| Pin | Name | Net |
-|---|---|---|
-| 1 | CTG | `GND` |
-| 2 | CELL | `VBAT` |
-| 3 | VDD | `VBAT` |
-| 4 | GND | `GND` |
-| 5 | ALRT | `GAUGE_ALRT` |
-| 6 | QSTRT | `GND` |
-| 7 | SCL | `I2C_SCL` |
-| 8 | SDA | `I2C_SDA` |
-| 9 | EP | `GND` |
-
-### U3 (U3) — pin-by-pin
-
-| Pin | Name | Net |
-|---|---|---|
-| 1 | EN | `VSYS` |
-| 2 | MODE | `GND` |
-| 3 | AGND | `GND` |
-| 4 | FB | `FB_3V3` |
-| 5 | PG | (NC) |
-| 6 | VOUT | `+3V3` |
-| 7 | L2 | `BB_L2` |
-| 8 | GND | `GND` |
-| 9 | L1 | `BB_L1` |
-| 10 | VIN | `VSYS` |
-
-### U4 (U4) — pin-by-pin
-
-| Pin | Name | Net |
-|---|---|---|
-| 1 | FB | `FB_5V` |
-| 2 | EN | `TAB_5V_EN` |
-| 3 | VIN | `VSYS` |
-| 4 | GND | `GND` |
-| 5 | SW | `BST_SW` |
-| 6 | VOUT | `+5V` |
-
-### U5 (U5) — pin-by-pin
-
-| Pin | Name | Net |
-|---|---|---|
-| 1 | IN | `+5V` |
-| 2 | GND | `GND` |
-| 3 | EN | `TAB_5V_EN` |
-| 4 | FAULT | `TAB_FAULT_N` |
-| 5 | ILIM | `TAB_ILIM` |
-| 6 | OUT | `+5V_TAB` |
 
 ### J2 (J2) — pin-by-pin
 
@@ -555,37 +438,6 @@ In deep sleep only +3V3 stays on; GPIO2 (WAKE) wakes the pad. +5V and SD_3V3 are
 | R_CC2 | `CC2` | `GND` |
 | R_CS1 | `CC1` | `CC1_SENSE` |
 | R_CS2 | `CC2` | `CC2_SENSE` |
-| C_CI | `VBUS` | `GND` |
-| C_CB | `VBAT` | `GND` |
-| C_CO | `VSYS` | `GND` |
-| R_IS | `CHG_ISET` | `GND` |
-| R_IL | `CHG_ILIM` | `GND` |
-| R_TS | `CHG_TS` | `GND` |
-| R_E1 | `VBUS` | `CHG_EN1` |
-| R_E2 | `CHG_EN1` | `GND` |
-| R_CH | `+3V3` | `CHG_N` |
-| R_PG | `+3V3` | `PGOOD_N` |
-| C_G | `VBAT` | `GND` |
-| R_AL | `+3V3` | `GAUGE_ALRT` |
-| R_SC | `+3V3` | `I2C_SCL` |
-| R_SD | `+3V3` | `I2C_SDA` |
-| L_BB | `BB_L1` | `BB_L2` |
-| C_BI | `VSYS` | `GND` |
-| C_BO1 | `+3V3` | `GND` |
-| C_BO2 | `+3V3` | `GND` |
-| R_B1 | `+3V3` | `FB_3V3` |
-| R_B2 | `FB_3V3` | `GND` |
-| L_5V | `VSYS` | `BST_SW` |
-| C_5I | `VSYS` | `GND` |
-| C_5O1 | `+5V` | `GND` |
-| C_5O2 | `+5V` | `GND` |
-| R_51 | `+5V` | `FB_5V` |
-| R_52 | `FB_5V` | `GND` |
-| C_TI | `+5V` | `GND` |
-| C_TO | `+5V_TAB` | `GND` |
-| R_TL | `TAB_ILIM` | `GND` |
-| R_TE | `TAB_5V_EN` | `GND` |
-| R_TF | `+3V3` | `TAB_FAULT_N` |
 | C_S1 | `+3V3` | `GND` |
 | R_SE | `SD_PWR_EN` | `GND` |
 | C_S2 | `SD_3V3` | `GND` |
@@ -630,4 +482,4 @@ In deep sleep only +3V3 stays on; GPIO2 (WAKE) wakes the pad. +5V and SD_3V3 are
 | Class | Track width | Clearance | Via diameter | Via drill | Nets |
 |---|---|---|---|---|---|
 | `Default` | 0.16 mm | 0.13 mm | 0.5 mm | 0.254 mm | — |
-| `Power` | 0.4 mm | 0.13 mm | 0.5 mm | 0.254 mm | `/VSYS`, `/VBAT`, `/VBUS`, `/+5V`, `/+5V_TAB`, `/SD_3V3`, `/+3V3` |
+| `Power` | 0.4 mm | 0.13 mm | 0.5 mm | 0.254 mm | `/VSYS`, `/VBAT`, `/VBUS`, `/epad_power/+5V`, `/+5V_TAB`, `/SD_3V3`, `/+3V3` |

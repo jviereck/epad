@@ -1,256 +1,258 @@
-ERC report (2026-12-30T22:24:19, Encoding UTF8)
-Report includes: Errors, Warnings, Exclusions
+ERC report (2026-12-31T07:59:24, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /epad_power/
+[pin_not_connected]: Pin not connected
+    ; error
+    @(35.56 mm, 40.64 mm): Symbol U2 Pin 15 [ITERM, Input, Line]
+[pin_not_driven]: Input pin not driven by any Output pins
+    ; error
+    @(35.56 mm, 40.64 mm): Symbol U2 Pin 15 [ITERM, Input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(35.56 mm, 48.26 mm): Symbol U2 Pin 14 [TMR, Input, Line]
+[pin_not_driven]: Input pin not driven by any Output pins
+    ; error
+    @(35.56 mm, 48.26 mm): Symbol U2 Pin 14 [TMR, Input, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(48.26 mm, 35.56 mm): Symbol U2 Pin 13 [IN, Power input, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(180.34 mm, 45.72 mm): Symbol U3 Pin 5 [PG, Open collector, Line]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(55.88 mm, 603.25 mm): Symbol R_U2 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(55.88 mm, 748.03 mm): Symbol R_S4 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(120.65 mm, 576.58 mm): Symbol R_U1 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(120.65 mm, 695.96 mm): Symbol R_SE [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(120.65 mm, 775.97 mm): Symbol R_S5 [R]
+[lib_symbol_mismatch]: Symbol 'Si1308EDL' doesn't match copy in library 'Transistor_FET'
+    ; warning
+    @(129.54 mm, 274.32 mm): Symbol Q1 [Si1308EDL]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'epad_main'
+    ; warning
+    @(134.62 mm, 88.90 mm): Symbol U1 [ESP32-S31-WROOM-1]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(184.15 mm, 504.19 mm): Symbol R_EN [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(185.42 mm, 623.57 mm): Symbol R_CC1 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(185.42 mm, 775.97 mm): Symbol R_CK [R]
+[lib_symbol_mismatch]: Symbol 'MBR0530' doesn't match copy in library 'Diode'
+    ; warning
+    @(201.93 mm, 306.07 mm): Symbol D1 [MBR0530]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(248.92 mm, 551.18 mm): Symbol R_W1 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(250.19 mm, 631.19 mm): Symbol R_CC2 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(250.19 mm, 703.58 mm): Symbol R_S1 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(250.19 mm, 848.36 mm): Symbol R_GD [R]
+[lib_symbol_mismatch]: Symbol 'MBR0530' doesn't match copy in library 'Diode'
+    ; warning
+    @(312.42 mm, 288.29 mm): Symbol D3 [MBR0530]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(313.69 mm, 558.80 mm): Symbol R_W2 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(314.96 mm, 631.19 mm): Symbol R_CS1 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(314.96 mm, 703.58 mm): Symbol R_S2 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(314.96 mm, 848.36 mm): Symbol R_RS [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'epad_main'
+    ; warning
+    @(323.85 mm, 220.98 mm): Symbol U7 [TPS22918DBV]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(379.73 mm, 631.19 mm): Symbol R_CS2 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(379.73 mm, 703.58 mm): Symbol R_S3 [R]
+[lib_symbol_mismatch]: Symbol 'MBR0530' doesn't match copy in library 'Diode'
+    ; warning
+    @(384.81 mm, 288.29 mm): Symbol D2 [MBR0530]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(35.56 mm, 166.37 mm): Symbol R_E2 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(35.56 mm, 271.78 mm): Symbol R_52 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(80.01 mm, 166.37 mm): Symbol R_CH [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'epad_main'
+    ; warning
+    @(120.65 mm, 40.64 mm): Symbol U6 [MAX17048]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(124.46 mm, 166.37 mm): Symbol R_PG [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(124.46 mm, 219.71 mm): Symbol R_B1 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(170.18 mm, 219.71 mm): Symbol R_B2 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(170.18 mm, 271.78 mm): Symbol R_TL [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'epad_main'
+    ; warning
+    @(195.58 mm, 40.64 mm): Symbol U3 [TPS63802DLA]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(214.63 mm, 166.37 mm): Symbol R_AL [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(214.63 mm, 271.78 mm): Symbol R_TE [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(219.71 mm, 114.30 mm): Symbol R_IS [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(260.35 mm, 166.37 mm): Symbol R_SC [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(260.35 mm, 271.78 mm): Symbol R_TF [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(265.43 mm, 114.30 mm): Symbol R_IL [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'epad_main'
+    ; warning
+    @(271.78 mm, 38.10 mm): Symbol U4 [TPS61023DRL]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(304.80 mm, 166.37 mm): Symbol R_SD [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(309.88 mm, 114.30 mm): Symbol R_TS [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'epad_main'
+    ; warning
+    @(346.71 mm, 38.10 mm): Symbol U5 [TPS2553DBV]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(355.60 mm, 114.30 mm): Symbol R_E1 [R]
+[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
+    ; warning
+    @(394.97 mm, 219.71 mm): Symbol R_51 [R]
 
 ***** Sheet /
 [pin_not_connected]: Pin not connected
     ; error
-    @(35.56 mm, 63.50 mm): Symbol U1 Pin 12 [IO35, Bidirectional, Line]
+    @(53.34 mm, 273.05 mm): Symbol J5 Pin 1 [Pin_1, Passive, Line]
 [pin_not_connected]: Pin not connected
     ; error
-    @(35.56 mm, 86.36 mm): Symbol U1 Pin 21 [IO36, Bidirectional, Line]
+    @(53.34 mm, 280.67 mm): Symbol J5 Pin 4 [Pin_4, Passive, Line]
 [pin_not_connected]: Pin not connected
     ; error
-    @(35.56 mm, 88.90 mm): Symbol U1 Pin 22 [IO37, Bidirectional, Line]
+    @(53.34 mm, 285.75 mm): Symbol J5 Pin 6 [Pin_6, Passive, Line]
 [pin_not_connected]: Pin not connected
     ; error
-    @(35.56 mm, 99.06 mm): Symbol U1 Pin 26 [IO60, Bidirectional, Line]
+    @(53.34 mm, 288.29 mm): Symbol J5 Pin 7 [Pin_7, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(53.34 mm, 318.77 mm): Symbol J5 Pin 19 [Pin_19, Passive, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(119.38 mm, 78.74 mm): Symbol U1 Pin 12 [IO35, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(119.38 mm, 101.60 mm): Symbol U1 Pin 21 [IO36, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(119.38 mm, 104.14 mm): Symbol U1 Pin 22 [IO37, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(119.38 mm, 114.30 mm): Symbol U1 Pin 26 [IO60, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 68.58 mm): Symbol U1 Pin 39 [IO57, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 76.20 mm): Symbol U1 Pin 42 [IO8, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 78.74 mm): Symbol U1 Pin 43 [IO9, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 81.28 mm): Symbol U1 Pin 44 [IO10, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 83.82 mm): Symbol U1 Pin 45 [IO11, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 86.36 mm): Symbol U1 Pin 46 [IO12, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 88.90 mm): Symbol U1 Pin 47 [IO13, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 91.44 mm): Symbol U1 Pin 48 [IO14, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 93.98 mm): Symbol U1 Pin 49 [IO15, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 96.52 mm): Symbol U1 Pin 50 [IO16, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 99.06 mm): Symbol U1 Pin 51 [IO17, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 101.60 mm): Symbol U1 Pin 52 [IO18, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 104.14 mm): Symbol U1 Pin 53 [IO19, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 111.76 mm): Symbol U1 Pin 56 [IO48, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 114.30 mm): Symbol U1 Pin 57 [IO49, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 116.84 mm): Symbol U1 Pin 58 [IO50, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 119.38 mm): Symbol U1 Pin 59 [IO51, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 121.92 mm): Symbol U1 Pin 60 [IO52, Bidirectional, Line]
+[pin_not_connected]: Pin not connected
+    ; error
+    @(149.86 mm, 124.46 mm): Symbol U1 Pin 61 [IO53, Bidirectional, Line]
 [power_pin_not_driven]: Input Power pin not driven by any Output Power pins
     ; error
-    @(35.56 mm, 544.83 mm): Symbol #PWR0b17 Pin 1 [Power input, Line]
+    @(304.80 mm, 50.80 mm): Symbol #PWR01a4 Pin 1 [Power input, Line]
 [pin_not_connected]: Pin not connected
     ; error
-    @(66.04 mm, 53.34 mm): Symbol U1 Pin 39 [IO57, Bidirectional, Line]
+    @(311.15 mm, 147.32 mm): Symbol J1 Pin A8 [SBU1, Bidirectional, Line]
 [pin_not_connected]: Pin not connected
     ; error
-    @(66.04 mm, 60.96 mm): Symbol U1 Pin 42 [IO8, Bidirectional, Line]
+    @(311.15 mm, 149.86 mm): Symbol J1 Pin B8 [SBU2, Bidirectional, Line]
 [pin_not_connected]: Pin not connected
     ; error
-    @(66.04 mm, 63.50 mm): Symbol U1 Pin 43 [IO9, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(66.04 mm, 66.04 mm): Symbol U1 Pin 44 [IO10, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(66.04 mm, 68.58 mm): Symbol U1 Pin 45 [IO11, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(66.04 mm, 71.12 mm): Symbol U1 Pin 46 [IO12, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(66.04 mm, 73.66 mm): Symbol U1 Pin 47 [IO13, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(66.04 mm, 76.20 mm): Symbol U1 Pin 48 [IO14, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(66.04 mm, 78.74 mm): Symbol U1 Pin 49 [IO15, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(66.04 mm, 81.28 mm): Symbol U1 Pin 50 [IO16, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(66.04 mm, 83.82 mm): Symbol U1 Pin 51 [IO17, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(66.04 mm, 86.36 mm): Symbol U1 Pin 52 [IO18, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(66.04 mm, 88.90 mm): Symbol U1 Pin 53 [IO19, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(66.04 mm, 96.52 mm): Symbol U1 Pin 56 [IO48, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(66.04 mm, 99.06 mm): Symbol U1 Pin 57 [IO49, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(66.04 mm, 101.60 mm): Symbol U1 Pin 58 [IO50, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(66.04 mm, 104.14 mm): Symbol U1 Pin 59 [IO51, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(66.04 mm, 106.68 mm): Symbol U1 Pin 60 [IO52, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(66.04 mm, 109.22 mm): Symbol U1 Pin 61 [IO53, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(110.49 mm, 166.37 mm): Symbol U3 Pin 5 [PG, Open collector, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(224.79 mm, 67.31 mm): Symbol J1 Pin A8 [SBU1, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(224.79 mm, 69.85 mm): Symbol J1 Pin B8 [SBU2, Bidirectional, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(264.16 mm, 39.37 mm): Symbol J5 Pin 1 [Pin_1, Passive, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(264.16 mm, 46.99 mm): Symbol J5 Pin 4 [Pin_4, Passive, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(264.16 mm, 52.07 mm): Symbol J5 Pin 6 [Pin_6, Passive, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(264.16 mm, 54.61 mm): Symbol J5 Pin 7 [Pin_7, Passive, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(264.16 mm, 85.09 mm): Symbol J5 Pin 19 [Pin_19, Passive, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(316.23 mm, 40.64 mm): Symbol U2 Pin 15 [ITERM, Input, Line]
-[pin_not_driven]: Input pin not driven by any Output pins
-    ; error
-    @(316.23 mm, 40.64 mm): Symbol U2 Pin 15 [ITERM, Input, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(316.23 mm, 48.26 mm): Symbol U2 Pin 14 [TMR, Input, Line]
-[pin_not_driven]: Input pin not driven by any Output pins
-    ; error
-    @(316.23 mm, 48.26 mm): Symbol U2 Pin 14 [TMR, Input, Line]
-[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
-    ; error
-    @(328.93 mm, 35.56 mm): Symbol U2 Pin 13 [IN, Power input, Line]
-[pin_not_connected]: Pin not connected
-    ; error
-    @(367.03 mm, 161.29 mm): Symbol U7 Pin 4 [CT, Passive, Line]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(35.56 mm, 378.46 mm): Symbol R_CS2 [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(35.56 mm, 430.53 mm): Symbol R_CH [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(35.56 mm, 588.01 mm): Symbol R_S2 [R]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'epad_main'
-    ; warning
-    @(50.80 mm, 73.66 mm): Symbol U1 [ESP32-S31-WROOM-1]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'epad_main'
-    ; warning
-    @(50.80 mm, 161.29 mm): Symbol U6 [MAX17048]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(80.01 mm, 325.12 mm): Symbol R_W1 [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(80.01 mm, 430.53 mm): Symbol R_PG [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(80.01 mm, 483.87 mm): Symbol R_B1 [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(80.01 mm, 588.01 mm): Symbol R_S3 [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(124.46 mm, 325.12 mm): Symbol R_W2 [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(124.46 mm, 483.87 mm): Symbol R_B2 [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(124.46 mm, 535.94 mm): Symbol R_TL [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(124.46 mm, 588.01 mm): Symbol R_S4 [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(124.46 mm, 641.35 mm): Symbol R_GD [R]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'epad_main'
-    ; warning
-    @(125.73 mm, 161.29 mm): Symbol U3 [TPS63802DLA]
-[lib_symbol_mismatch]: Symbol 'Si1308EDL' doesn't match copy in library 'Transistor_FET'
-    ; warning
-    @(148.59 mm, 215.90 mm): Symbol Q1 [Si1308EDL]
-[lib_symbol_mismatch]: Symbol 'MBR0530' doesn't match copy in library 'Diode'
-    ; warning
-    @(148.59 mm, 269.24 mm): Symbol D3 [MBR0530]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(170.18 mm, 430.53 mm): Symbol R_AL [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(170.18 mm, 535.94 mm): Symbol R_TE [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(170.18 mm, 588.01 mm): Symbol R_S5 [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(170.18 mm, 641.35 mm): Symbol R_RS [R]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'epad_main'
-    ; warning
-    @(200.66 mm, 158.75 mm): Symbol U4 [TPS61023DRL]
-[lib_symbol_mismatch]: Symbol 'MBR0530' doesn't match copy in library 'Diode'
-    ; warning
-    @(201.93 mm, 269.24 mm): Symbol D2 [MBR0530]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(214.63 mm, 325.12 mm): Symbol R_U1 [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(214.63 mm, 378.46 mm): Symbol R_IS [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(214.63 mm, 430.53 mm): Symbol R_SC [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(214.63 mm, 535.94 mm): Symbol R_TF [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(214.63 mm, 588.01 mm): Symbol R_CK [R]
-[lib_symbol_mismatch]: Symbol 'MBR0530' doesn't match copy in library 'Diode'
-    ; warning
-    @(254.00 mm, 269.24 mm): Symbol D1 [MBR0530]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(260.35 mm, 325.12 mm): Symbol R_U2 [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(260.35 mm, 378.46 mm): Symbol R_IL [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(260.35 mm, 430.53 mm): Symbol R_SD [R]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'epad_main'
-    ; warning
-    @(276.86 mm, 158.75 mm): Symbol U5 [TPS2553DBV]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(304.80 mm, 325.12 mm): Symbol R_CC1 [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(304.80 mm, 378.46 mm): Symbol R_TS [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(304.80 mm, 535.94 mm): Symbol R_SE [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(350.52 mm, 325.12 mm): Symbol R_CC2 [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(350.52 mm, 378.46 mm): Symbol R_E1 [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(350.52 mm, 483.87 mm): Symbol R_51 [R]
-[lib_symbol_issues]: The current configuration does not include the symbol library 'epad_main'
-    ; warning
-    @(351.79 mm, 158.75 mm): Symbol U7 [TPS22918DBV]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(393.70 mm, 273.05 mm): Symbol R_EN [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(394.97 mm, 325.12 mm): Symbol R_CS1 [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(394.97 mm, 378.46 mm): Symbol R_E2 [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(394.97 mm, 483.87 mm): Symbol R_52 [R]
-[lib_symbol_mismatch]: Symbol 'R' doesn't match copy in library 'Device'
-    ; warning
-    @(394.97 mm, 535.94 mm): Symbol R_S1 [R]
+    @(339.09 mm, 223.52 mm): Symbol U7 Pin 4 [CT, Passive, Line]
 
  ** ERC messages: 83  Errors 38  Warnings 45
 

@@ -1,0 +1,27 @@
+Digi-Key Part Number,Quantity,Manufacturer Part Number,Manufacturer,Customer Reference,Description,Value,Footprint
+399-C0805C106K8RAC3123CT-ND,5,C0805C106K8RAC3123,KEMET,"power_board:C_5I, power_board:C_BI (+3 more)",10uF,10uF,Capacitor_SMD:C_0805_2012Metric
+445-C2012X5R1A226M125AECT-ND,5,C2012X5R1A226M125AE,TDK,"power_board:C_5O1, power_board:C_5O2 (+3 more)",22uF,22uF,Capacitor_SMD:C_0805_2012Metric
+1276-CL21A106KAYNNNECT-ND,1,CL21A106KAYNNNE,Samsung,power_board:C_CI,10uF 25V,10uF 25V,Capacitor_SMD:C_0805_2012Metric
+445-12539-1-ND,2,CGA3E1X7R1C105K080AC,TDK,"power_board:C_G, power_board:C_U2",1uF,1uF,Capacitor_SMD:C_0603_1608Metric
+311-1344-1-ND,2,CC0603KRX7R9BB104,YAGEO,"power_board:C_NR, power_board:C_U1",100nF,100nF,Capacitor_SMD:C_0603_1608Metric
+455-SM03B-SRSS-TBCT-ND,1,SM03B-SRSS-TB,JST,power_board:J1,"5 V in for charging (1 A at most), 5 V out for the tablet (0.52 A)",VIN GND 5V,Connector_JST:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal
+455-SM04B-SRSS-TBCT-ND,1,SM04B-SRSS-TB,JST,power_board:J2,3.3 V supply and I2C to the main board; this board FEEDS the 3.3 V,I2C MAIN BOARD,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal
+455-S2B-PH-SM4-TBCT-ND,1,S2B-PH-SM4-TB,JST,power_board:J3,protected single-cell LiPo; polarity differs between sellers,BATTERY,Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal
+490-16593-1-ND,1,DFE201612E-1R0M=P2,Murata,power_board:L_5V,1uH,1uH,Inductor_SMD:L_Murata_DFE201610P
+490-DFE201612E-R47M=P2CT-ND,1,DFE201612E-R47M=P2,Murata,power_board:L_BB,0.47uH,0.47uH,Inductor_SMD:L_Murata_DFE201610P
+311-732KHRCT-ND,1,RC0603FR-07732KL,YAGEO,power_board:R_51,732k,732k,Resistor_SMD:R_0603_1608Metric
+541-100KHCT-ND,10,CRCW0603100KFKEA,Vishay Dale,"power_board:R_52, power_board:R_AL (+5 more)","EN1 high, EN2 low = 500 mA until the firmware decides",100k,Resistor_SMD:R_0603_1608Metric
+541-511KHCT-ND,1,CRCW0603511KFKEA,Vishay Dale,power_board:R_B1,511k,511k,Resistor_SMD:R_0603_1608Metric
+541-91.0KHCT-ND,1,CRCW060391K0FKEA,Vishay Dale,power_board:R_B2,0.5 V x (1 + 511/91) = 3.31 V,91k,Resistor_SMD:R_0603_1608Metric
+311-150KHRCT-ND,1,RC0603FR-07150KL,YAGEO,power_board:R_E2,"keeps EN1 at 2.5 V, safe for the processor",150k,Resistor_SMD:R_0603_1608Metric
+311-1.20KHRCT-ND,1,RC0603FR-071K2L,YAGEO,power_board:R_IL,"input limit 1.34 A, used only when the firmware selects it",1.2k,Resistor_SMD:R_0603_1608Metric
+311-1.80KHRCT-ND,1,RC0603FR-071K8L,YAGEO,power_board:R_IS,charge current 890/1800 = 0.49 A,1.8k,Resistor_SMD:R_0603_1608Metric
+311-4.70KHRCT-ND,2,RC0603FR-074K7L,YAGEO,"power_board:R_SC, power_board:R_SD",4.7k,4.7k,Resistor_SMD:R_0603_1608Metric
+311-49.9KHRCT-ND,1,RC0603FR-0749K9L,YAGEO,power_board:R_TL,0.52 A,49.9k,Resistor_SMD:R_0603_1608Metric
+311-10.0KHRCT-ND,1,RC0603FR-0710KL,YAGEO,power_board:R_TS,no battery thermistor,10k,Resistor_SMD:R_0603_1608Metric
+296-38873-1-ND,1,BQ24074RGTR,Texas Instruments,power_board:U2,charger with power path,BQ24074RGT,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm
+296-TPS63802DLARCT-ND,1,TPS63802DLAR,Texas Instruments,power_board:U3,3.3 V from 2.5-5.5 V,TPS63802DLA,epad_main:Texas_DLA0010A_VSON-HR-10_2x3mm
+296-TPS61023DRLRCT-ND,1,TPS61023DRLR,Texas Instruments,power_board:U4,5 V boost,TPS61023DRL,Package_TO_SOT_SMD:SOT-563
+296-32464-1-ND,1,TPS2553DBVR,Texas Instruments,power_board:U5,"current limit for the tablet, 0.52 A",TPS2553DBV,Package_TO_SOT_SMD:SOT-23-6
+MAX17048G+T10CT-ND,1,MAX17048G+T10,Analog Devices,power_board:U6,battery gauge,MAX17048,Package_DFN_QFN:TDFN-8-1EP_2x2mm_P0.5mm_EP0.8x1.2mm
+497-STM32G030F6P6-ND,1,STM32G030F6P6,STMicroelectronics,power_board:U8,"runs charger and 5 V, reports to the main board",STM32G030F6P6,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm
