@@ -1,7 +1,7 @@
 /* XPPen 6 inch PenTablet (28BD:0914) on the USB host port of a Teensy 4.1. Needs Teensyduino 1.62 or newer.
 
    Wiring: USB host cable on the 5 host pins of the Teensy, tablet plugged into it with its own USB cable.
-   The pen draws on the e-paper, see epaper.h for its wiring and the pen buttons.
+   The pen draws on the e-paper, see epaper.h for its wiring. ui.h makes the buttons and panels.
    See README.md. Use viewer/server.py to look at the pen, or any serial monitor.
 
    OUTPUT, one line each
@@ -18,6 +18,8 @@
 #include <USBHost_t36.h>
 #include "it640_decode.h"
 #include "epaper.h"
+#include "store.h"
+#include "ui.h"
 
 const uint16_t VID = 0x28BD, PID = 0x0914;
 const uint32_t USAGE_FULL = 0xFF0A0001;       // interface 2: full pen mode, silent until started
@@ -135,7 +137,10 @@ USBHub hub1(usb), hub2(usb);                  // in case the tablet contains a h
 USBHIDParser hid1(usb), hid2(usb), hid3(usb), hid4(usb);
 FullPen fullPen(usb);
 StdPen stdPen(usb);
-Epaper epaper;
+Sketch sketch;
+Store store;
+Ui<Store> ui;
+Epaper epaper(sketch);
 
 bool started = false; int tries = 0; uint32_t tryAt = 0, stdAtTry = 0, fullAtTry = 0;
 
@@ -161,9 +166,9 @@ void status() {
   uint32_t port = USB2_PORTSC1; bool there = port & 1;
   static const char *speeds[4] = {"12", "1.5", "480", "?"};
   const char *mode = nFull != fullAtTry ? "full" : nStd != stdAtTry ? "standard" : "none";
-  Serial.printf("S port=%d speed=%s dev=%04X:%04X full=%d std=%d mode=%s packets=%lu unknown=%lu lost=%lu epd=%d frames=%lu framems=%lu\n",
+  Serial.printf("S port=%d speed=%s dev=%04X:%04X full=%d std=%d mode=%s packets=%lu unknown=%lu lost=%lu epd=%d frames=%lu framems=%lu undobytes=%lu store=%s\n",
     there, there ? speeds[(port >> 26) & 3] : "0", there ? spy.vid : 0, there ? spy.pid : 0,
-    (bool)fullPen, (bool)stdPen, mode, nFull + nStd, nUnknown, events.lost + raws.lost, epaper.ok, epaper.frames, epaper.frameMs);
+    (bool)fullPen, (bool)stdPen, mode, nFull + nStd, nUnknown, events.lost + raws.lost, epaper.ok, epaper.frames, epaper.frameMs, sketch.undoBytes(), store.where);
 }
 
 void setup() {
@@ -172,11 +177,16 @@ void setup() {
   while (!Serial && millis() < 2000) {}
   Serial.println("# pen tablet reader, waiting for the tablet");
   usb.begin();
+  sketch.begin();
+  store.begin();
+  Serial.printf("# drawings are kept on: %s\n", store.where);
+  ui.begin(sketch, store, []() -> uint32_t { return millis(); });
   epaper.begin([](const void *) { service(); });
 }
 
 void loop() {
   service();
+  ui.run();
   epaper.update();
 }
 

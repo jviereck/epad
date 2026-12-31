@@ -30,12 +30,31 @@ This is SPI1, which also takes pin 1: leave it open. The `emr_driver` v3 board h
 `pio run -d firmware/epaper_test -t upload` loads a test picture that checks this wiring.
 
 ## Drawing
-The tip draws, the lower pen button clears. When the pen has been away for 2 seconds the display flashes once, which makes the
-lines fully black and removes shadows. The drawing is lost when the Teensy loses power.
+The tip draws. While the lower pen button is held, a 3 mm ring shows the eraser, and the tip erases. The buttons at the top:
 
-Lines grow every 77 ms: each new pixel darkens over 8 short refreshes ("pulses"). **This waveform is experimental and not from
-the manufacturer; it could leave permanent marks on the panel.** To use the panel's own refresh instead (a step every 0.4 s),
-set `EPD_PULSES` to false in `epaper.h`. The settings are explained there; `pulse_lut.h` names the source and its license.
+| Button | Does |
+|---|---|
+| Save | asks for a name and saves the drawing; replaces an existing one after a second press |
+| Load | shows the saved drawings; first keeps the current one as `autobackup`, unless the page is empty |
+| Undo, Redo | up to 10 steps: strokes, erasing, Clear and Load. Fewer if they are very large (they share 40 KB) |
+| Clear | empties the page |
+
+Drawings are kept in the folder `epad` on a microSD card if one is inserted at startup, else in the Teensy's own flash. Loading
+new firmware may erase the flash, so use a card for drawings you want to keep. An unsaved drawing is lost without power.
+
+The buttons are gray, because gray needs only 2 short refreshes ("pulses") of 77 ms, the black of the drawing 8. When the pen has
+been away for 2 seconds after a change, the display flashes once, which settles the black and removes shadows. **The pulses are
+experimental and not from the manufacturer; they could leave permanent marks on the panel.** `pulse_lut.h` names the source and
+its license.
+
+| File | Holds |
+|---|---|
+| `canvas.h` | the three shades and which pixels the next pulse drives |
+| `history.h`, `sketch.h` | undo; the pen, eraser and file format |
+| `ui.h`, `lv_conf.h` | buttons and panels, made with LVGL 9.6 |
+| `store.h`, `epaper.h` | files; the display and its position on the tablet |
+
+`sh test/run_ui.sh [folder]` tests all but the last row on the PC with a simulated display, and saves screenshots to the folder.
 
 ## Run (from the project folder)
     pio run -d firmware/it640 -t upload          # load the firmware
