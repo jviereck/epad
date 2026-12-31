@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "epad_main")(type "KiCad")(uri "${KIPRJMOD}/epad_main.pretty")(options "")(descr "parts KiCad lacks"))
+)
